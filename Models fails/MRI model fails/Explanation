@@ -1,0 +1,5 @@
+the image name format "number"_"AI.prediction"_"real.prediction".jpg
+
+The main problem of MRI is they contain only black, white and gray colors.
+In many picture a tumor can be black, white or gray and the health parts also colored in black white and gray.
+Another problem is size and shape, because tumor can be circle, oval or look like line

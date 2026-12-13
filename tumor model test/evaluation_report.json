@@ -1,0 +1,108 @@
+{
+  "number_of_images": 394,
+  "class_order": [
+    "glioma",
+    "meningioma",
+    "notumor",
+    "pituitary"
+  ],
+  "accuracy": 0.7360406091370558,
+  "balanced_accuracy": 0.7285168709081753,
+  "top_2_accuracy": 0.8223350253807107,
+  "precision": {
+    "macro": 0.8052566391609967,
+    "weighted": 0.7865583439540476,
+    "micro": 0.7360406091370558
+  },
+  "recall_sensitivity": {
+    "macro": 0.7285168709081753,
+    "weighted": 0.7360406091370558,
+    "micro": 0.7360406091370558
+  },
+  "f1_score": {
+    "macro": 0.6993453514464002,
+    "weighted": 0.6923107980471602,
+    "micro": 0.7360406091370558
+  },
+  "specificity_macro": 0.9086214814831688,
+  "roc_auc_ovr": {
+    "macro": 0.9249783621671628,
+    "per_class": {
+      "glioma": 0.8289455782312926,
+      "meningioma": 0.9682717780894499,
+      "notumor": 0.9526116328884495,
+      "pituitary": 0.9500844594594594
+    }
+  },
+  "log_loss": 1.6321381330490112,
+  "multiclass_brier_score": 0.46075468806210124,
+  "cohen_kappa": 0.6412537208895115,
+  "per_class": {
+    "glioma": {
+      "support": 100,
+      "precision": 0.8695652173913043,
+      "recall_sensitivity": 0.2,
+      "f1_score": 0.3252032520325203,
+      "specificity": 0.9897959183673469
+    },
+    "meningioma": {
+      "support": 115,
+      "precision": 0.7044025157232704,
+      "recall_sensitivity": 0.9739130434782609,
+      "f1_score": 0.8175182481751825,
+      "specificity": 0.8315412186379928
+    },
+    "notumor": {
+      "support": 105,
+      "precision": 0.6470588235294118,
+      "recall_sensitivity": 0.9428571428571428,
+      "f1_score": 0.7674418604651163,
+      "specificity": 0.8131487889273357
+    },
+    "pituitary": {
+      "support": 74,
+      "precision": 1.0,
+      "recall_sensitivity": 0.7972972972972973,
+      "f1_score": 0.8872180451127819,
+      "specificity": 1.0
+    }
+  },
+  "confusion_matrix": {
+    "rows_actual_columns_predicted": [
+      "glioma",
+      "meningioma",
+      "notumor",
+      "pituitary"
+    ],
+    "values": [
+      [
+        20,
+        35,
+        45,
+        0
+      ],
+      [
+        0,
+        112,
+        3,
+        0
+      ],
+      [
+        3,
+        3,
+        99,
+        0
+      ],
+      [
+        0,
+        9,
+        6,
+        59
+      ]
+    ]
+  },
+  "model": "Brain_Tumor_MRI_2.pth",
+  "device": "cuda",
+  "test_directory": "tumor model test/Test",
+  "checkpoint_path": "Models/Brain_Tumor_MRI_2.pth"
+}

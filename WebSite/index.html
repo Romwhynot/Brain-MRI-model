@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111317">
+  <title>Brain MRI · PyTorch</title>
+  <link rel="stylesheet" href="style.css?v=20261209">
+  <link rel="shortcut icon" href="Images/RomanOS_Logo.png">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Brain MRI home">
+      <span class="brand-mark">◈</span><span>PyTorch <span class="brand-muted" style="margin: 0 5px 0 5px;"> / </span> Vision</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a class="nav-link active" href="index.html">Overview</a>
+      <a class="nav-link" href="model.html">Model</a>
+      <a class="nav-link" href="account.html">Account</a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>Brain MRI <span>Classifier</span></h1>
+        <div class="hero-actions">
+          <a class="button button-primary" href="model.html">Try the model <span>→</span></a>
+          <a class="button button-quiet" href="#project">Explore project <span>↓</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section" id="project">
+      <div class="section-heading"><div><div class="eyebrow"></div><h2>About the model</h2></div><span class="section-index"></span></div>
+      <div class="blank-panel about-panel"><div class="panel-content">
+        <p>
+          <img class="project-image" src="Images/ProjecTree.png" alt="Project file structure">
+          The project use two resnet34 model, one for classifier brain tumor types, other for censore non-mri images.
+          <br>
+          Models is the folder which contain MRI models and censore model
+          <br>
+          Models/Brain_Tumor_MRI_2.pth is the main model in which was used LORA and has 4 classes` glioma, meningioma, notumor, pituitary.
+          <br>
+          The Models/Brain_Tumor_MRI_Censor.pth is the model for censoring data and contain 1002 classes` 1000 ImageNet class and two additional classes` brain MRI and bone Xray.
+          <br>
+          BrainTumor.py is the main python which activate the models and create http host.
+          <br>
+          DS_and_ML.py is the file where data is filtering before train and training after working on data.
+          <br>
+          db.py the file which connect database (which is created with PostgreSQL) with website, it used for contain the user history.
+          <br>
+          In WebSite folder are HTML and CSS files for website and live UI.
+          <br>
+          The folder uploads is the users history folder, which contain another folders with users name_id and that folders contains the users history of uploads images.
+          <br> <br>
+        </p>
+        <div class="database-section">
+          <h2>Database</h2>
+          <img class="database-image" src="Images/sql_table.png" alt="Database table structure">
+        </div>
+        <p>Database contain only two tables created with PostgreSQL` users_info and history. Table users_info contain the table id, users name, password, Gmail and a unique id` name_id,
+           the 8 digits random number, it used for connecting with the table history. The users password is presented in the table as a hash for security. And I'll also say that the name shouldn't exceed 50 characters (the number 15 in image is incorrect).
+           <br>
+           The history table contain table id, user id, name, date with time, image link and the model prediction. For storage the model predictions is uses jsonb type, because it works in key-value fromat./p>
+        <div class="database-description"></div>
+      </div></div>
+    </section>
+
+    <section class="content-section final-section">
+      <div class="section-heading"><div><div class="eyebrow"></div><h2>About Data</h2></div><span class="section-index"></span></div>
+      <div class="blank-panel notes-panel"><div class="panel-content">
+        <p>
+          Main source for data <a href="https://www.kaggle.com" target="_blank" style="text-decoration: underline; color: skyblue">Kaggle</a>
+          <br>
+          Data for training model <a href="https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset?select=Training" target="_blank" style="text-decoration: underline; color: skyblue;">brain MRI data</a>
+          <br>
+          Data for training censor_model <a href="https://www.kaggle.com/datasets/akrashnoor/brain-tumor?select=2+classes" target="_blank" style="text-decoration: underline; color: skyblue;">brain MRI data</a>, <a href="https://www.kaggle.com/datasets/orvile/human-bone-fractures-image-dataset-hbfmid/data" target="_blank" style="text-decoration: underline; color: skyblue">HBMFD data</a> and <a href="https://www.kaggle.com/datasets/vitaliykinakh/stable-imagenet1k" target="_blank" style="text-decoration: underline; color: skyblue">ImageNet-1k data</a>
+          <br>
+          Data for metrics <a href="https://www.kaggle.com/datasets/prathamgrover/brain-tumor-classification" target="_blank" style="text-decoration: underline; color: skyblue;">test</a>
+        </p>
+      </div></div>
+    </section>
+  </main>
+  <footer class="site-footer"><a class="brand footer-brand" href="index.html"><span class="brand-mark">◈</span> PyTorch <span class="brand-muted">/</span> Vision</a></footer>
+</body>
+</html>

@@ -1,0 +1,22 @@
+CREATE TABLE users_info (
+    id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name_id bigint NOT NULL UNIQUE CHECK (name_id BETWEEN 10000000 AND 99999999),
+    gmail text NOT NULL UNIQUE,
+    name varchar(50) NOT NULL,
+    password text NOT NULL,
+    CONSTRAINT chk_gmail CHECK (
+        gmail = lower(gmail)
+        AND gmail ~ '^[a-z0-9._%+-]+@gmail\.com$'
+    )
+);
+
+CREATE TABLE history (
+    id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    user_name_id bigint NOT NULL REFERENCES users_info(name_id) ON DELETE CASCADE,
+    image_history text NOT NULL,
+    img_date date NOT NULL DEFAULT CURRENT_DATE,
+    img_time time NOT NULL DEFAULT CURRENT_TIME,
+    ai_prediction JSONB
+);
+
+CREATE INDEX idx_history_user_name_id ON history(user_name_id);
