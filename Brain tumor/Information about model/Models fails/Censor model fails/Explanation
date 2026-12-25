@@ -1,0 +1,19 @@
+Every Image contain real brain
+1) child brain
+2) colored brain
+3) many brains in one image
+but not other mri can escape the censore, only if it contain a brain it has a chance
+
+The model contain convolution layers which find the image edges, textures, shapes, patterns, object parts and etc.
+so when the question why he approved the colored brain (second image) it is because resnet34 model architecture use much
+information from the image and the only difference between normal brain MRI and second image is only color, but shapes,
+texture, patterns all that contain only brain MRI, so in output layer brain MRI class the only class which contain that
+all of that.
+
+we need remember that censore contain only 1002 classes and all that image in calculation more related to the brain class
+than XRAY or other classes
+
+the walnut images is very interesting because in nearby it has very similar shape, edges, pattern and etc. and this is
+a problem the color change may not have been enough to outweigh the brain-like shapes and textures
+
+Also the Censore not train as model who predict image is MRI or not, it just predict one of its 1002 classes

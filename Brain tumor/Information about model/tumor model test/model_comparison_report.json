@@ -1,0 +1,142 @@
+{
+  "test_directory": "C:\\Users\\Romanos\\PycharmProjects\\Pytorch_project\\Computer Vision Models\\Brain tumor\\Information about model\\tumor model test\\Test",
+  "number_of_images": 7245,
+  "class_order": [
+    "glioma",
+    "meningioma",
+    "notumor",
+    "pituitary"
+  ],
+  "models": {
+    "Brain_Tumor_MRI_3": {
+      "accuracy": 0.9972394755003451,
+      "macro_precision": 0.9971839202057166,
+      "macro_recall": 0.9971867562537824,
+      "macro_f1": 0.9971834188377438,
+      "weighted_f1": 0.9972396919284487,
+      "per_class": {
+        "glioma": {
+          "support": 2162,
+          "precision": 0.9972260748959778,
+          "recall": 0.9976873265494912,
+          "f1": 0.9974566473988439
+        },
+        "meningioma": {
+          "support": 1573,
+          "precision": 0.9949206349206349,
+          "recall": 0.996185632549269,
+          "f1": 0.9955527318932655
+        },
+        "notumor": {
+          "support": 1756,
+          "precision": 1.0,
+          "recall": 0.9954441913439636,
+          "f1": 0.997716894977169
+        },
+        "pituitary": {
+          "support": 1754,
+          "precision": 0.9965889710062535,
+          "recall": 0.999429874572406,
+          "f1": 0.9980074010816966
+        }
+      },
+      "confusion_matrix": [
+        [
+          2157,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          1567,
+          0,
+          6
+        ],
+        [
+          6,
+          2,
+          1748,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1753
+        ]
+      ],
+      "cross_entropy_loss": 0.010701726024261476,
+      "checkpoint": "C:\\Users\\Romanos\\PycharmProjects\\Pytorch_project\\Computer Vision Models\\Brain tumor\\Models\\Brain_Tumor_MRI_3.pth"
+    },
+    "Brain_Tumor_SimpleCNN": {
+      "accuracy": 0.9342995169082126,
+      "macro_precision": 0.9358524696932431,
+      "macro_recall": 0.9397400440451437,
+      "macro_f1": 0.9345942941276633,
+      "weighted_f1": 0.9352582721592331,
+      "per_class": {
+        "glioma": {
+          "support": 2162,
+          "precision": 0.9961935834692768,
+          "recall": 0.84736355226642,
+          "f1": 0.9157710572356911
+        },
+        "meningioma": {
+          "support": 1573,
+          "precision": 0.7959509856153436,
+          "recall": 0.9497774952320407,
+          "f1": 0.8660869565217391
+        },
+        "notumor": {
+          "support": 1756,
+          "precision": 0.9751833051325437,
+          "recall": 0.984624145785877,
+          "f1": 0.9798809861150467
+        },
+        "pituitary": {
+          "support": 1754,
+          "precision": 0.9760820045558086,
+          "recall": 0.9771949828962372,
+          "f1": 0.9766381766381766
+        }
+      },
+      "confusion_matrix": [
+        [
+          1832,
+          322,
+          6,
+          2
+        ],
+        [
+          6,
+          1494,
+          38,
+          35
+        ],
+        [
+          1,
+          21,
+          1729,
+          5
+        ],
+        [
+          0,
+          40,
+          0,
+          1714
+        ]
+      ],
+      "cross_entropy_loss": 0.1845507256239344,
+      "checkpoint": "C:\\Users\\Romanos\\PycharmProjects\\Pytorch_project\\Computer Vision Models\\Brain tumor\\Models\\Brain_Tumor_SimpleCNN.pth"
+    }
+  },
+  "differences_simple_cnn_minus_mri3": {
+    "accuracy": -0.06293995859213253,
+    "macro_precision": -0.06133145051247346,
+    "macro_recall": -0.05744671220863873,
+    "macro_f1": -0.06258912471008049,
+    "weighted_f1": -0.06198141976921567,
+    "cross_entropy_loss": 0.17384899959967293
+  }
+}

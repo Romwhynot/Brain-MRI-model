@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111317">
+  <title>Account · Brain MRI · PyTorch</title>
+  <link rel="stylesheet" href="style.css?v=20261214">
+  <link rel="shortcut icon" href="Images/RomanOS_Logo.png">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Brain MRI home">
+      <span class="brand-mark">◈</span><span>PyTorch <span class="brand-muted" style="margin: 0 5px 0 5px;"> / </span> Vision</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a class="nav-link" href="index.html">Overview</a>
+      <a class="nav-link" href="model.html">Model</a>
+      <a class="nav-link active" href="account.html" aria-current="page">Account</a>
+    </nav>
+  </header>
+
+  <main class="page-shell account-shell">
+    <h1>Your account</h1>
+
+    <section class="account-card" aria-label="Account access">
+      <div class="account-tabs" role="tablist" aria-label="Choose account action">
+        <button class="account-tab" type="button" role="tab" id="login-tab" aria-controls="login-form" aria-selected="true">Log in</button>
+        <button class="account-tab" type="button" role="tab" id="register-tab" aria-controls="register-form" aria-selected="false">Create account</button>
+      </div>
+
+      <form class="account-form" id="login-form" aria-labelledby="login-tab">
+        <label>Gmail
+          <input type="email" name="gmail" autocomplete="email" placeholder="you@gmail.com" pattern="[a-zA-Z0-9._%+-]+@gmail\.com" title="Enter a valid Gmail address, such as name@gmail.com." required>
+        </label>
+        <label>Password
+          <input type="password" name="password" autocomplete="current-password" required>
+        </label>
+        <button class="account-submit" type="submit">Log in</button>
+      </form>
+
+      <form class="account-form" id="register-form" aria-labelledby="register-tab" hidden>
+        <label>Name (up to 50 characters)
+          <input type="text" name="name" autocomplete="name" minlength="1" maxlength="50" required>
+        </label>
+        <label>Gmail
+          <input type="email" name="gmail" autocomplete="email" placeholder="you@gmail.com" pattern="[a-zA-Z0-9._%+-]+@gmail\.com" title="Enter a valid Gmail address, such as name@gmail.com." required>
+        </label>
+        <label>Password
+          <input type="password" name="password" autocomplete="new-password" minlength="8" title="Password must be at least 8 characters." required>
+        </label>
+        <button class="account-submit" type="submit">Create account</button>
+      </form>
+      <p class="account-status" id="account-status" role="status" aria-live="polite"></p>
+      <div id="account-profile" hidden>
+        <h2>Signed in</h2>
+        <dl class="profile-details">
+          <div class="profile-item"><dt>Name</dt><dd id="profile-name"></dd></div>
+          <div class="profile-item"><dt>Gmail</dt><dd id="profile-gmail"></dd></div>
+          <div class="profile-item"><dt>User ID</dt><dd id="profile-id"></dd></div>
+        </dl>
+        <button class="account-tab" id="logout-button" type="button">Log out</button>
+      </div>
+    </section>
+
+    <section class="blank-panel history-placeholder">
+      <div class="panel-content">
+        <h2>Model history</h2>
+        <p id="history-empty">Log in to see the images you have sent to the model.</p>
+        <div id="history-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand footer-brand" href="index.html"><span class="brand-mark">◈</span> PyTorch <span class="brand-muted">/</span> Vision</a></footer>
+
+  <script>
+    const tabs = document.querySelectorAll('.account-tab[role="tab"]');
+    const forms = document.querySelectorAll('.account-form');
+    const status = document.getElementById('account-status');
+    const profile = document.getElementById('account-profile');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((item) => item.setAttribute('aria-selected', String(item === tab)));
+        forms.forEach((form) => { form.hidden = form.id !== tab.getAttribute('aria-controls'); });
+        status.textContent = '';
+      });
+    });
+
+    function formatValidationErrors(detail) {
+      if (!Array.isArray(detail)) return detail || 'Request failed. Please check the entered information.';
+      const messages = detail.map((issue) => {
+        const field = issue.loc?.at(-1);
+        if (field === 'name') return 'Name must be between 1 and 50 characters.';
+        if (field === 'gmail') return 'Enter a valid Gmail address, such as name@gmail.com.';
+        if (field === 'password') return 'Password must be at least 8 characters.';
+        return issue.msg || 'Please check the entered information.';
+      });
+      return [...new Set(messages)].join(' ');
+    }
+
+    async function readResponse(response) {
+      const result = await response.json();
+      if (!response.ok) throw new Error(formatValidationErrors(result.detail));
+      return result;
+    }
+
+    async function showUser(user) {
+      document.querySelector('.account-tabs').hidden = true;
+      forms.forEach((form) => { form.hidden = true; });
+      profile.hidden = false;
+      status.textContent = '';
+      document.getElementById('profile-name').textContent = user.name;
+      document.getElementById('profile-gmail').textContent = user.gmail;
+      document.getElementById('profile-id').textContent = user.name_id;
+      await loadHistory();
+    }
+
+    async function loadHistory() {
+      const response = await fetch('/api/history');
+      const result = await readResponse(response);
+      const list = document.getElementById('history-list');
+      const empty = document.getElementById('history-empty');
+      list.replaceChildren();
+      empty.hidden = result.history.length > 0;
+      result.history.forEach((item) => {
+        const entry = document.createElement('figure');
+        entry.className = 'history-entry';
+        const image = document.createElement('img');
+        image.src = item.image_url;
+        image.alt = 'Image sent to the classifier';
+        image.loading = 'lazy';
+        const dateTime = document.createElement('figcaption');
+        dateTime.className = 'history-date-time';
+        const date = document.createElement('div');
+        date.textContent = `Date: ${item.img_date}`;
+        const time = document.createElement('div');
+        time.textContent = `Time: ${item.img_time.split('.')[0]}`;
+        dateTime.append(date, time);
+
+        const prediction = document.createElement('div');
+        prediction.className = 'history-prediction';
+        if (item.ai_prediction?.status === 'rejected') {
+          const badge = document.createElement('span');
+          badge.className = 'history-rejected';
+          badge.textContent = 'Rejected';
+          const reason = document.createElement('div');
+          reason.className = 'history-reason';
+          reason.textContent = item.ai_prediction.reason === 'not_mri_image'
+            ? 'Not an MRI image'
+            : item.ai_prediction.reason || 'Unknown reason';
+          prediction.append(badge, reason);
+        } else {
+          Object.entries(item.ai_prediction?.probabilities || {}).forEach(([label, value]) => {
+            const row = document.createElement('div');
+            row.className = 'history-probability';
+            row.textContent = `${label}: ${(Number(value) * 100).toFixed(1)}%`;
+            prediction.append(row);
+          });
+        }
+        entry.append(image, dateTime, prediction);
+        list.append(entry);
+      });
+    }
+
+    forms.forEach((form) => {
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        status.textContent = 'Please wait…';
+        const fields = Object.fromEntries(new FormData(form));
+        const endpoint = form.id === 'register-form' ? '/api/register' : '/api/login';
+        try {
+          const result = await readResponse(await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(fields),
+          }));
+          await showUser(result.user);
+        } catch (error) {
+          status.textContent = error instanceof TypeError
+            ? 'Could not connect to the server. Please try again.'
+            : error.message;
+        }
+      });
+    });
+
+    document.querySelectorAll('input[name="gmail"]').forEach((input) => {
+      input.addEventListener('input', () => {
+        input.setCustomValidity(input.validity.patternMismatch || input.validity.typeMismatch
+          ? 'Enter a valid Gmail address, such as name@gmail.com.'
+          : '');
+      });
+    });
+
+    document.getElementById('logout-button').addEventListener('click', async () => {
+      await fetch('/api/logout', { method: 'POST' });
+      profile.hidden = true;
+      document.querySelector('.account-tabs').hidden = false;
+      document.getElementById('history-list').replaceChildren();
+      document.getElementById('history-empty').hidden = false;
+      document.querySelector('#login-tab').click();
+    });
+
+    fetch('/api/me').then(readResponse).then(({ user }) => showUser(user)).catch(() => {});
+  </script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+the image names format = number_Wrong Prediction_Real Prediction.jpg
+for example 2_pituitary_meningioma.jpg
+2 - second photo
+pituitary - model wrong prediction
+meningioma - the real result
+
+For understanding why resnet34 was failed in some images we need to understand its some architecture mechanism
+(This information was taken from "Deep Residual Learning for Image Recognition" 2015 written by microsoft researchers)
+
+1) Residual Learning and Skip Connection
+In a standard neural network, the layers attempt to learn the complete function:
+
+H(x)
+
+In ResNet, this problem is reformulated:
+
+F(x) = H(x) - x
+
+And the final result becomes:
+
+H(x) = F(x) + x
+
+This mechanism helps gradient not vanishing, because after each layer the gradient become smaller and smaller but when
+we use F(x) + x format, after partial derivative +x become +1, so gradient not vanishing due to +x
+Skip connections help gradients flow through the network, but they do not guarantee that gradients will never vanish.
+
+2) Convolution and Feature Extraction
+The main goal of convolution layer is to find different information from image` like edges, textures, shapes, patterns,
+object parts and etc.
+In addition that resnet34 use 3x3 convolution (kernels)
+
+in classification this mechanism can fails in some reason
+for example we need to classify dogs and cats, if in dataset cats in houses and dogs on streets it will give some unnecessary
+information for model and after train when the model will be given image with dog in house it can predict cat.
+
+3) Downsampling and Information Loss
+Because of convolutions strides and max polling the size of image become smaller and smaller
+it is necessary for it can do complex calculation without a heavy workload
+but it can occur fails, because in Downsampling process model can delete necessary information from image
+
+4) ReLU Activation
+the formula is`
+ReLU(x)=max(0,x)
+
+if x > 0, it won't change
+if x < 0, it will be replaced by 0
+
+The problem is if model is given many negative number, everything will be zero and gradient will also may be zero after it
+this is Dead ReLu problem
+
+All of this points just the architecture mechanism that may be the reason but not 100% reason
+
+What I think about the fails of image
+Possible explanations include
+1) image has two tumor with different shape color pattern and etc.
+2) this image tumor is very black, the dataset didn't has many image with very black tumor
+3) the image look like symmetric, but it contain difference that human eye can't spot and it may affect on prediction
+4) this image is a bottom part of brain and it fails because the dataset don't contain many images of brains' bottom side
+or it has a tumor just an error occurred, and this photo is in the wrong class.
+5) the image heatmap show not only the brain but also the neck side affect on model prediction
